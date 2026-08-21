@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>商品管理 MVP</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+    <div class="brand">商品管理 <span>MVP</span></div>
+    <nav>
+        <button class="nav active" data-view="list">商品管理</button>
+        <button class="nav" data-view="form">商品发布</button>
+        <button class="nav" data-view="types">类型配置</button>
+    </nav>
+</header>
+<main>
+    <section id="listView">
+        <div class="page-head">
+            <div><p class="eyebrow">PRODUCT CENTER</p>
+                <h1>商品管理</h1>
+                <p>本地文件存储 · 轻量演示服务</p></div>
+            <button class="primary" id="createBtn">+ 发布商品</button>
+        </div>
+        <div class="panel filter">
+            <div class="field"><label>商品状态</label><select id="statusFilter">
+                <option value="">全部状态</option>
+                <option>上架</option>
+                <option>下架</option>
+                <option>处罚</option>
+            </select></div>
+            <div class="field"><label>商品类型</label><select id="typeFilter">
+                <option value="">全部类型</option>
+            </select></div>
+            <div class="field wide"><label>商品标题</label><input id="keyword" placeholder="输入标题或短标题关键词">
+            </div>
+            <button class="secondary" id="searchBtn">查询</button>
+            <button class="plain" id="resetBtn">重置</button>
+        </div>
+        <div class="panel">
+            <div class="table-title"><strong id="count">0
+                件商品</strong><span>商品数据保存在本地 `data/products.json`</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>商品信息</th>
+                        <th>商品类型</th>
+                        <th>价格</th>
+                        <th>库存</th>
+                        <th>商品状态</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="productRows"></tbody>
+                </table>
+            </div>
+            <div id="empty" class="empty">暂无商品，点击「发布商品」创建第一条数据。</div>
+        </div>
+    </section>
+    <section id="formView" hidden>
+        <div class="page-head">
+            <div><p class="eyebrow">PRODUCT EDITOR</p>
+                <h1 id="formTitle">发布商品</h1>
+                <p>带 <b>*</b> 的字段为必填项</p></div>
+            <button class="plain" id="backBtn">← 返回商品管理</button>
+        </div>
+        <form id="productForm">
+            <div class="form-grid">
+                <section class="panel form-card"><h2>基础信息</h2>
+                    <div class="field full"><label>商品类型 <b>*</b></label><select name="productType" id="productType"
+                                                                                    required></select><small
+                            id="typeDescription"></small></div>
+                    <div id="dynamicFields" class="two-col"></div>
+                    <div class="field full"><label>商品标题 <b>*</b></label><input name="title" maxlength="60" required
+                                                                                   placeholder="最多 60 个字"><small>用于商品展示和搜索</small>
+                    </div>
+                    <div class="field full"><label>商品短标题</label><input name="shortTitle" maxlength="120"
+                                                                            placeholder="最多 120 个字"></div>
+                    <div class="field full"><label>商品详情</label><textarea name="detail" maxlength="2000"
+                                                                             placeholder="简化版富文本：可直接填写商品说明，最多 2000 字"></textarea>
+                    </div>
+                </section>
+                <section class="panel form-card"><h2>商品图文</h2>
+                    <div class="upload-row">
+                        <div class="field"><label>商品主图 <b>*</b></label><input id="mainImageInput" type="file"
+                                                                                  accept="image/*"><input
+                                name="mainImage" type="hidden" required>
+                            <div id="mainPreview" class="image-preview">选择图片</div>
+                        </div>
+                        <div class="field"><label>商品副图 <small>最多 5 张</small></label><input
+                                id="secondaryImagesInput" type="file" accept="image/*" multiple>
+                            <div id="secondaryPreviews" class="previews"></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="panel form-card"><h2>价格库存</h2>
+                    <div class="two-col">
+                        <div class="field"><label>商品价格（元）<b>*</b></label><input name="price" type="number" min="0"
+                                                                                     step="0.01" required
+                                                                                     placeholder="0.00"></div>
+                        <div class="field"><label>库存 <b>*</b></label><input name="stock" type="number" min="0"
+                                                                              step="1" required placeholder="0"></div>
+                    </div>
+                </section>
+                <section class="panel form-card"><h2>服务与售后</h2>
+                    <div class="two-col">
+                        <div class="field"><label>发货方式 <b>*</b></label><select name="deliveryMethod" required>
+                            <option value="">请选择</option>
+                            <option>EMS</option>
+                            <option>物流</option>
+                            <option>卡券</option>
+                        </select></div>
+                        <div class="field"><label>退货规则 <b>*</b></label><select name="returnPolicy" required>
+                            <option value="">请选择</option>
+                            <option>七天无理由</option>
+                            <option>不支持退货</option>
+                        </select></div>
+                    </div>
+                    <div class="field full"><label>商品状态 <b>*</b></label>
+                        <div class="radios"><label><input type="radio" name="status" value="下架" checked>
+                            下架</label><label><input type="radio" name="status" value="上架"> 上架</label><label><input
+                                type="radio" name="status" value="处罚"> 处罚</label></div>
+                    </div>
+                </section>
+            </div>
+            <div class="actions">
+                <button type="button" class="plain" id="cancelBtn">取消</button>
+                <button class="primary" type="submit">保存商品</button>
+            </div>
+        </form>
+    </section>
+    <section id="typesView" hidden>
+        <div class="page-head">
+            <div>
+                <p class="eyebrow">TYPE SCHEMA</p>
+                <h1>商品类型配置</h1>
+                <p>类型及属性规则保存在本地 `data/product-types.json`</p>
+            </div>
+            <button class="primary" id="createTypeBtn">+ 新建类型</button>
+        </div>
+        <section class="panel common-fields-panel">
+            <div class="table-title">
+                <strong>所有商品类型共有属性</strong>
+                <span>公共字段由商品发布模型固定维护，不在类型配置中修改</span>
+            </div>
+            <div class="table-wrap">
+                <table class="common-fields-table">
+                    <thead>
+                    <tr>
+                        <th>分类</th>
+                        <th>字段</th>
+                        <th>规则</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td rowspan="5">商品基本信息</td>
+                        <td>商品标题</td>
+                        <td>必填；不能超过 60 个字</td>
+                    </tr>
+                    <tr>
+                        <td>商品短标题</td>
+                        <td>不能超过 120 个字</td>
+                    </tr>
+                    <tr>
+                        <td>价格</td>
+                        <td>必填</td>
+                    </tr>
+                    <tr>
+                        <td>商品详情</td>
+                        <td>富文本；不能超过 2000 个字</td>
+                    </tr>
+                    <tr>
+                        <td>库存</td>
+                        <td>必填</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">图文信息</td>
+                        <td>商品主图</td>
+                        <td>必填；不能超过 2 MB</td>
+                    </tr>
+                    <tr>
+                        <td>商品副图</td>
+                        <td>最多 5 张；每张不超过 2 MB</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">服务与售后</td>
+                        <td>发货方式</td>
+                        <td>三个选项：EMS、物流、卡券</td>
+                    </tr>
+                    <tr>
+                        <td>退货规则</td>
+                        <td>两个选项：7天无理由、不支持退货</td>
+                    </tr>
+                    <tr>
+                        <td>商品状态</td>
+                        <td>商品状态</td>
+                        <td>三个选项：上架、下架、处罚</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <div class="type-layout">
+            <div class="panel">
+                <div class="table-title">
+                    <strong id="typeCount">0 个类型</strong>
+                    <span>发布商品时将按此配置动态生成表单</span>
+                </div>
+                <div id="typeCards" class="type-cards"></div>
+            </div>
+            <form id="typeForm" class="panel type-editor" hidden>
+                <div class="editor-head">
+                    <div>
+                        <p class="eyebrow">SCHEMA EDITOR</p>
+                        <h2 id="typeFormTitle">新建商品类型</h2>
+                    </div>
+                    <button type="button" class="plain" id="closeTypeBtn">关闭</button>
+                </div>
+                <div class="two-col">
+                    <div class="field">
+                        <label>类型枚举值 <b>*</b></label>
+                        <input name="type" maxlength="40" required placeholder="例如：AD_MATERIAL">
+                        <small>按填写值原样保存，保存后不可修改</small>
+                    </div>
+                    <div class="field">
+                        <label>展示名称</label>
+                        <input name="displayName" maxlength="40" placeholder="不填则使用商品类型">
+                    </div>
+                </div>
+                <div class="field full">
+                    <label>类型说明</label>
+                    <input name="description" maxlength="120" placeholder="说明该类型适用的业务场景">
+                </div>
+                <div class="schema-head">
+                    <div>
+                        <strong>属性字段</strong>
+                        <span>配置发布商品时需要用户填写的专属属性</span>
+                    </div>
+                    <button type="button" class="secondary" id="addFieldBtn">+ 添加属性</button>
+                </div>
+                <div id="schemaFields" class="schema-fields"></div>
+                <div class="actions">
+                    <button type="button" class="plain" id="cancelTypeBtn">取消</button>
+                    <button type="submit" class="primary">保存类型配置</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

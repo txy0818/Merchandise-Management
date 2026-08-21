@@ -1,0 +1,16 @@
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ProductTypeDefinition.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/DeliveryMethod.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ProductTypeSchema.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/storage/ProductFileRepository.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ProductRequest.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ProductService.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/storage/ProductTypeFileRepository.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ReturnPolicy.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/MerchandiseApplication.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ProductTypeService.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ProductStatus.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/Product.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/product/ProductController.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/config/ApiExceptionHandler.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/storage/UploadController.java
+/Users/tianxinyu08/Downloads/Merchandise-Management/src/main/java/com/kuaishou/merchandise/config/WebConfig.java

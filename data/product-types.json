@@ -1,0 +1,133 @@
+[ {
+  "type" : "PHYSICAL",
+  "displayName" : "电商实物",
+  "description" : "适用于可物流配送的实体商品",
+  "fields" : [ {
+    "key" : "brand",
+    "label" : "品牌",
+    "inputType" : "text",
+    "required" : true,
+    "placeholder" : "例如：快手优选",
+    "options" : [ ]
+  }, {
+    "key" : "specification",
+    "label" : "规格",
+    "inputType" : "text",
+    "required" : true,
+    "placeholder" : "例如：500g/袋",
+    "options" : [ ]
+  }, {
+    "key" : "weightKg",
+    "label" : "重量（kg）",
+    "inputType" : "number",
+    "required" : false,
+    "placeholder" : "例如：0.5",
+    "options" : [ ]
+  }, {
+    "key" : "origin",
+    "label" : "产地",
+    "inputType" : "text",
+    "required" : false,
+    "placeholder" : "例如：山东",
+    "options" : [ ]
+  } ]
+}, {
+  "type" : "VIRTUAL_SERVICE",
+  "displayName" : "生服虚拟商品",
+  "description" : "适用于团购券、预约及本地生活服务",
+  "fields" : [ {
+    "key" : "serviceStore",
+    "label" : "服务门店",
+    "inputType" : "text",
+    "required" : true,
+    "placeholder" : "例如：朝阳店",
+    "options" : [ ]
+  }, {
+    "key" : "validityDays",
+    "label" : "有效期（天）",
+    "inputType" : "number",
+    "required" : true,
+    "placeholder" : "例如：30",
+    "options" : [ ]
+  }, {
+    "key" : "verificationMethod",
+    "label" : "核销方式",
+    "inputType" : "enum",
+    "required" : true,
+    "placeholder" : "请选择核销方式",
+    "options" : [ "到店扫码核销", "券码核销", "人工核销" ]
+  }, {
+    "key" : "reservationNote",
+    "label" : "预约说明",
+    "inputType" : "textarea",
+    "required" : false,
+    "placeholder" : "例如：需提前一天预约",
+    "options" : [ ]
+  } ]
+}, {
+  "type" : "AD_MATERIAL",
+  "displayName" : "商业化素材",
+  "description" : "适用于广告投放使用的图片或视频素材",
+  "fields" : [ {
+    "key" : "campaignGoal",
+    "label" : "投放目标",
+    "inputType" : "enum",
+    "required" : true,
+    "placeholder" : "请选择投放目标",
+    "options" : [ "商品成交", "涨粉关注", "品牌曝光" ]
+  }, {
+    "key" : "materialFormat",
+    "label" : "素材格式",
+    "inputType" : "enum",
+    "required" : true,
+    "placeholder" : "请选择素材格式",
+    "options" : [ "图片", "视频", "图文" ]
+  }, {
+    "key" : "durationSeconds",
+    "label" : "时长（秒）",
+    "inputType" : "number",
+    "required" : false,
+    "placeholder" : "例如：15",
+    "options" : [ ]
+  }, {
+    "key" : "landingPageUrl",
+    "label" : "落地页 URL",
+    "inputType" : "url",
+    "required" : true,
+    "placeholder" : "https://example.com",
+    "options" : [ ]
+  }, {
+    "key" : "materialFileUrl",
+    "label" : "素材文件 URL",
+    "inputType" : "url",
+    "required" : true,
+    "placeholder" : "https://example.com/material.mp4",
+    "options" : [ ]
+  } ]
+}, {
+  "type" : "ONLINE_COURSE",
+  "displayName" : "在线课程",
+  "description" : "适用于录播课、直播课、训练营等知识付费商品",
+  "fields" : [ {
+    "key" : "courseName",
+    "label" : "课程名称",
+    "inputType" : "text",
+    "required" : true,
+    "placeholder" : "短视频运营入门课",
+    "options" : [ ]
+  }, {
+    "key" : "teacherName",
+    "label" : "讲师名称",
+    "inputType" : "text",
+    "required" : false,
+    "placeholder" : "张老师",
+    "options" : [ ]
+  }, {
+    "key" : "courseLevel",
+    "label" : "课程难度",
+    "inputType" : "enum",
+    "required" : true,
+    "placeholder" : "请选择课程难度",
+    "options" : [ "入门", "进阶", "高级" ]
+  } ]
+} ]

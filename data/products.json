@@ -1,0 +1,56 @@
+[ {
+  "id" : "36b1ce0a-4909-446d-a6a6-21cd97ba0b61",
+  "title" : "测试商品",
+  "shortTitle" : "测试",
+  "price" : 20,
+  "detail" : "这是一个用来测试的商品",
+  "stock" : 4,
+  "mainImage" : "/uploads/b45ec2f8-1280-4fe7-8e0d-e49e1ac1f745.png",
+  "secondaryImages" : [ ],
+  "deliveryMethod" : "EMS",
+  "returnPolicy" : "七天无理由",
+  "productType" : "PHYSICAL",
+  "attributes" : { },
+  "status" : "下架",
+  "createdAt" : "2026-08-21T04:46:59.796515Z",
+  "updatedAt" : "2026-08-21T04:46:59.796758Z"
+}, {
+  "id" : "74a93afc-ee8f-4661-bb83-3c2fd8a7751e",
+  "title" : "11111",
+  "shortTitle" : "1",
+  "price" : 15,
+  "detail" : "1",
+  "stock" : 52,
+  "mainImage" : "/uploads/b1c01336-aab5-446f-8a50-48ecfc60c31b.png",
+  "secondaryImages" : [ "/uploads/521415c0-300e-4b30-b0c5-0a3de48d02e4.png" ],
+  "deliveryMethod" : "卡券",
+  "returnPolicy" : "七天无理由",
+  "productType" : "VIRTUAL_SERVICE",
+  "attributes" : {
+    "serviceStore" : "朝阳",
+    "validityDays" : "30",
+    "verificationMethod" : "到店扫码核销",
+    "reservationNote" : ""
+  },
+  "status" : "处罚",
+  "createdAt" : "2026-08-21T08:28:09.347533Z",
+  "updatedAt" : "2026-08-21T08:28:19.813816Z"
+}, {
+  "id" : "16a68e8d-929d-4327-8256-398877fcc8d2",
+  "title" : "短视频学习课程",
+  "price" : 20,
+  "stock" : 55,
+  "mainImage" : "/uploads/c164add9-b570-4690-b6cb-bfb604969ba6.png",
+  "secondaryImages" : [ ],
+  "deliveryMethod" : "卡券",
+  "returnPolicy" : "七天无理由",
+  "productType" : "ONLINE_COURSE",
+  "attributes" : {
+    "courseName" : "短视频课程",
+    "teacherName" : "张老师",
+    "courseLevel" : "进阶"
+  },
+  "status" : "上架",
+  "createdAt" : "2026-08-21T09:30:00.881598Z",
+  "updatedAt" : "2026-08-21T09:42:10.497080Z"
+} ]

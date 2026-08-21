@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.kuaishou.merchandise.product.ProductTypeServiceTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.66 s - in com.kuaishou.merchandise.product.ProductTypeServiceTest
